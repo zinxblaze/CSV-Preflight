@@ -4,6 +4,8 @@ A small CSV structure checker that runs entirely in your browser. It is designed
 
 **[Open CSV Preflight](https://csv-preflight-orq.pages.dev/)**
 
+**[Download the offline ZIP](https://github.com/zinxblaze/csv-preflight/archive/refs/heads/main.zip)** · Extract the entire ZIP, then open `index.html` in your browser. Keep the files together. No installation is required.
+
 ## Checks
 
 - Empty files and blank records.

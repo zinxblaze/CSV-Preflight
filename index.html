@@ -1,29 +1,45 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Check CSV headers, row widths, blank records, duplicate data, and quoting issues without uploading the file.">
-  <meta name="theme-color" content="#102018">
-  <title>CSV Preflight · Check Before You Import</title>
-  <link rel="stylesheet" href="styles.css">
-  <script defer src="src/csv.js"></script>
-  <script defer src="app.js"></script>
-</head>
-<body>
-  <main class="shell">
-    <header><a class="brand" href="#top"><span class="mark">CSV</span> CSV Preflight</a><span class="privacy">Your file stays on this device</span></header>
-    <section class="intro" id="top"><p class="eyebrow">DATA QUALITY CHECK</p><h1>Catch CSV problems before they reach your spreadsheet or database.</h1><p>Check headers, row widths, blank records, duplicate rows, and basic quoting errors. No file is uploaded.</p></section>
-    <section class="panel upload-panel">
-      <div class="section-title"><div><p class="eyebrow">STEP 01</p><h2>Choose a CSV file</h2></div></div>
-      <input id="file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" hidden>
-      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Choose a CSV file or drop it here"><span class="upload-icon">↑</span><strong>Drop a file here or choose a file</strong><small>UTF-8 CSV · up to 20 MB · processed locally</small></div>
-      <label class="delimiter-label">Delimiter<select id="delimiter"><option value="auto">Auto-detect</option><option value=",">Comma ,</option><option value=";">Semicolon ;</option><option value="tab">Tab</option><option value="|">Pipe |</option></select></label>
-      <p class="privacy-note">Private by design: the app reads the selected file in your browser. It has no upload endpoint or analytics.</p>
-      <p id="status" class="status" role="status" aria-live="polite">Choose a file to start the preflight check.</p>
-    </section>
-    <section class="report-section"><div class="section-title"><div><p class="eyebrow">STEP 02</p><h2>Review the report</h2></div><div class="actions"><button id="copy-report" class="secondary-button" type="button" disabled>Copy JSON</button><button id="download-report" class="primary-button" type="button" disabled>Download report</button></div></div><div id="report" class="report"></div></section>
-    <footer><p>Preflight checks structure, not meaning. It cannot tell whether a value is accurate, whether dates are interpreted as intended by another application, or whether the data matches your business rules.</p></footer>
-  </main>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV Preflight · Check your file before import</title><meta name="description" content="Inspect a CSV or TSV for missing headers, malformed records and duplicate rows in your browser."><meta name="theme-color" content="#0a1c1b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20width%3D%2237%22%20height%3D%2237%22%20viewBox%3D%220%200%2040%2040%22%20fill%3D%22%23b9f574%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M1%2015%2039%203%2026%2038%2018%2024%2031%2010%2014%2021z%22%2F%3E%3Cpath%20d%3D%22m14%2025%204%205-5%205z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="preload" as="font" href="studio.woff2" crossorigin>
+<link rel="stylesheet" href="styles.css"><script defer src="src/csv.js"></script><script defer src="app.js"></script>
+</head><body id="top"><div class="wrap"><header><a class="brand" href="#top"><svg width="37" height="37" viewBox="0 0 40 40" fill="#b9f574" aria-hidden="true"><path d="M1 15 39 3 26 38 18 24 31 10 14 21z"/><path d="m14 25 4 5-5 5z"/></svg>CSV Preflight</a><nav><a href="#checks">What’s checked</a><a href="#upload">Check file ↓</a></nav></header>
+<main><section class="intro" data-rise><div><h1>Ready for <em>import?</em></h1>
+<p>Catch missing headers, broken rows and duplicates before you load your data.</p>
+<button id="example"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l4 4v12H4V4h4m7 0v5h5M8 13h8m-8 3h5"/></svg>Try a sample file</button></div><svg class="flight" viewBox="0 0 500 285" fill="none" aria-hidden="true">
+<defs>
+ <pattern id="sheet" width="31" height="21" patternUnits="userSpaceOnUse"><path d="M31 0H0V21" stroke="#304432" stroke-width="1.5" opacity=".3"/></pattern>
+ <linearGradient id="topWing" x2=".8" y2="1"><stop stop-color="#f8ffe9"/><stop offset="1" stop-color="#b3d5ab"/></linearGradient>
+ <linearGradient id="fold" x1="0" x2="1" y2="1"><stop stop-color="#6f9d79"/><stop offset="1" stop-color="#eaffce"/></linearGradient>
+</defs>
+<g stroke="#77a992" opacity=".4"><circle cx="280" cy="145" r="127" stroke-dasharray="2 7"/><circle cx="280" cy="145" r="105"/><path d="M280 4v24m0 236v17M135 145h26m240 0h24M92 39v12m-6-6h12m322 164h12m-6-6v12"/></g>
+<path d="M4 227c62-140 185 50 85 28-83-19 79-165 116-89" stroke="#b9f574" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 9" class="path"/>
+<g class="float">
+<path d="M197 128 228 240 431 30Z" fill="#729679"/><path d="m228 240 11-89L431 30Z" fill="#396549"/>
+<path d="m103 88 328-58-234 98Z" fill="url(#fold)"/><path d="m103 88 328-58-234 98Z" fill="url(#sheet)"/>
+<path d="M103 88 431 30 197 128" stroke="#f9fff1" stroke-width="2"/>
+<path d="m239 151 192-121-76 201Z" fill="url(#topWing)"/>
+<path d="m239 151 192-121-76 201Z" fill="url(#sheet)"/>
+<path d="m355 231-116-80L431 30" stroke="#fff" stroke-width="2"/>
+<path d="m239 151 192-121-189 127Z" fill="#f3ffe5"/>
+<g transform="translate(316 146) rotate(34)"><rect x="-20" y="-13" width="57" height="27" rx="3" fill="#174b36"/><text x="8" y="7" text-anchor="middle" fill="#d9ffad" font-family="monospace" font-size="18" font-weight="bold">CSV</text></g>
+</g>
+<g fill="#b9f574"><path d="m142 187 4 11 11 4-11 4-4 11-4-11-11-4 11-4zm306-85 3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><circle cx="200" cy="25" r="3"/></g>
+</svg></section>
+<section id="upload" class="upload" data-rise>
+<input id="file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" hidden>
+<button id="dropzone" class="dropzone" type="button" aria-label="Choose a CSV or TSV file or drop it here">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+<strong>Drop a file here <span>or browse</span></strong>
+<small>CSV or TSV &nbsp; / &nbsp; UTF-8 &nbsp; / &nbsp; Up to 20 MB</small></button>
+<div class="bar"><label>Delimiter<select id="delimiter"><option value="auto">Auto-detect</option><option value=",">Comma ,</option><option value=";">Semicolon ;</option><option value="tab">Tab</option><option value="|">Pipe |</option></select></label>
+<span class="muted"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2M4 10h16v11H4zM12 15v2"/></svg>Files stay on your device</span></div>
+<p id="status" role="status" class="status"></p></section>
+<section id="report-section" hidden><div class="bar" data-rise><div><p class="mono" id="filename"></p><h2>Preflight report</h2></div>
+<div class="actions"><button id="copy-report" class="btn" disabled>Copy JSON</button><button id="download-report" class="btn primary" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download report</button></div></div><div id="report" aria-live="polite"></div></section>
+<section id="checks"><h2 data-rise>Preflight checklist</h2>
+<div class="check-list"><div data-rise><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><h3>Headers</h3><span>Missing or repeated column names.</span></div><div data-rise><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><h3>Row width</h3><span>Records with more or fewer fields than the header.</span></div><div data-rise><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><h3>Quotes</h3><span>Unclosed quotes and unexpected characters.</span></div><div data-rise><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><h3>Blank rows</h3><span>Empty records in the middle of your data.</span></div><div data-rise><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg><h3>Duplicates</h3><span>Identical rows that could be imported twice.</span></div></div>
+</section></main>
+<footer data-rise><p>Preflight checks the file’s structure. Review the values and date formats before you import.</p><a href="#top">Back to top ↑</a></footer></div></body></html>
